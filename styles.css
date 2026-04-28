@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;800&family=Outfit:wght@700&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f0c29;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    font-family: 'Inter', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3.5rem;
+    border-radius: 2.5rem;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    z-index: 10;
+}
+
+/* El Número: Usamos sombras para simular el borde exterior limpio */
+#numero {
+    font-family: 'Outfit', sans-serif;
+    font-size: 10rem;
+    font-weight: 800;
+    margin: 0;
+    background: linear-gradient(to bottom, #fff 30%, rgba(255,255,255,0.4) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* BORDE INICIAL EXTERIOR (usando drop-shadow para no tapar el degradado) */
+    filter: drop-shadow(2px 0 0 rgba(255,255,255,0.2)) 
+            drop-shadow(-2px 0 0 rgba(255,255,255,0.2)) 
+            drop-shadow(0 2px 0 rgba(255,255,255,0.2)) 
+            drop-shadow(0 -2px 0 rgba(255,255,255,0.2));
+            
+    line-height: 1;
+    transition: all 0.5s ease;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+input#temporizador {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    font-size: 1.1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+input#temporizador:focus {
+    border-color: #c62df5;
+}
+
+button#button {
+    background: #ffffff;
+    color: #0f0c29;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+button#button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    background: #973fdf;
+    color: white;
+}
+
+/* --- ESTADO FINALIZADO: Borde neón exterior perfecto --- */
+.is-finished #numero {
+    background: linear-gradient(135deg, #ecc7fd 0%, #e696ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* BORDE NEÓN EXTERIOR (4 sombras en las 4 direcciones para grosor real) */
+    filter: drop-shadow(3px 0 0 #ae00ff) 
+            drop-shadow(-3px 0 0 #ae00ff) 
+            drop-shadow(0 3px 0 #ae00ff) 
+            drop-shadow(0 -3px 0 #ae00ff)
+            drop-shadow(0 0 15px rgba(174, 0, 255, 0.6));
+    
+    animation: finalPulse 1s ease infinite alternate;
+}
+
+@keyframes finalPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
