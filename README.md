@@ -1,4 +1,4 @@
-# ⏳ Glassmorphism Timer
+# ⏳ Temporizador
 
 Un temporizador web elegante, minimalista y funcional construido con **JavaScript Vanilla**, **CSS3** y **HTML5**
 
